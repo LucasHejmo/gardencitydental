@@ -221,11 +221,8 @@
         <div class="info-item"><span class="eyebrow">Hours</span><table class="hours-tbl"><tr><td>Monday to Friday</td><td>10 a.m. to 7 p.m.</td></tr><tr><td>Saturday</td><td>10 a.m. to 3 p.m.</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
       </div>
 
-      <form id="apptForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="b5e4b0f8-1d61-40ca-8b70-3351ad9c95c6">
-        <input type="hidden" name="subject" value="New appointment request | Garden Square Family Dentistry">
-        <input type="hidden" name="from_name" value="Garden Square website">
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form id="apptForm" action="/api/appointment" method="POST" novalidate>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row">
           <label for="fname">First name<input id="fname" name="fname" required autocomplete="given-name"></label>
           <label for="lname">Last name<input id="lname" name="lname" required autocomplete="family-name"></label>

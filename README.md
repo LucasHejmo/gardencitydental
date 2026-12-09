@@ -1,6 +1,6 @@
 # Garden Square Family Dentistry website
 
-Static site. No build step. Upload the contents of this folder to the root of the repo.
+Static site in `public/`, served by a small Cloudflare Worker (`worker.js`, configured in `wrangler.jsonc`). Pushing to `main` deploys it.
 
 ## Pages
 - `/` index.html
@@ -32,4 +32,4 @@ Static site. No build step. Upload the contents of this folder to the root of th
 ## To update
 - Hours and address live in each page's JSON-LD block, the footer, and the Contact page. Update all three if they change.
 - If the domain is different, find and replace `https://gardensquarefamilydentistry.ca` in all files.
-- The form posts to Web3Forms with the existing access key.
+- The appointment form posts to `/api/appointment` on the site itself. `worker.js` emails each request to info@gardensquarefamilydentistry.com through Cloudflare Email Routing, sent from website@gardensquarefamilydentistry.ca. Email Routing must stay enabled on the .ca zone, and info@ must stay a verified destination address in the Client Marketing account.

@@ -1,0 +1,17 @@
+{
+  // Garden Square Family Dentistry website.
+  // Static site lives in ./public; worker.js handles the appointment form at /api/appointment.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gardencitydental",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-03",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "info@gardensquarefamilydentistry.com" }
+  ],
+  "observability": { "enabled": true }
+}
